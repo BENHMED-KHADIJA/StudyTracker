@@ -1,0 +1,132 @@
+/* ══════════════════════════════════════════════════════════════
+   Visual effects layer — inspired by React Bits (reactbits.dev):
+   Aurora + Dot Grid backgrounds, Spotlight cards, Pill nav, Blur/Gradient
+   text, Count-up, Magnet + Click-spark buttons, Star-border shine.
+   Everything animated is gated by html[data-fx='on'], which the app turns
+   off for "reduce motion" users and from the Aa menu.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Background ── */
+.fx-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--paper); }
+.fx-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-aurora i {
+  position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent 72%);
+  opacity: 0.2; will-change: transform;
+  animation: fx-drift 28s ease-in-out infinite alternate;
+}
+.fx-aurora i:nth-child(1) { --c: var(--moss); left: -18vmax; top: -26vmax; }
+.fx-aurora i:nth-child(2) { --c: var(--sun); right: -22vmax; top: 6vh; animation-duration: 36s; animation-delay: -9s; opacity: 0.17; }
+.fx-aurora i:nth-child(3) { --c: color-mix(in srgb, var(--moss) 55%, var(--sun)); left: 18vw; bottom: -38vmax; animation-duration: 44s; animation-delay: -17s; opacity: 0.14; }
+@keyframes fx-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); }
+  to   { transform: translate3d(-5vmax, 9vmax, 0) scale(0.96); }
+}
+html[data-fx='on'] .app-shell { background: transparent; }
+html[data-fx='on'] .page { position: relative; z-index: 1; }
+
+/* ── Page entrance (Animated Content / Fade Content) ── */
+html[data-fx='on'] .page-fx > * {
+  animation: fx-rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.page-fx > :nth-child(1) { --i: 0; }
+.page-fx > :nth-child(2) { --i: 1; }
+.page-fx > :nth-child(3) { --i: 2; }
+.page-fx > :nth-child(4) { --i: 3; }
+.page-fx > :nth-child(5) { --i: 4; }
+.page-fx > :nth-child(6) { --i: 5; }
+.page-fx > :nth-child(n + 7) { --i: 6; }
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* ── Text: Blur Text + Gradient Text ── */
+html[data-fx='on'] .fx-blur-word {
+  display: inline-block;
+  animation: fx-blur-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fx-blur-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.35em); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+.gradient-text {
+  background: linear-gradient(90deg, var(--moss), var(--sun), var(--moss));
+  background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+html[data-fx='on'] .gradient-text { animation: fx-gradient 7s linear infinite; }
+@keyframes fx-gradient { to { background-position: 220% center; } }
+
+/* ── Spotlight cards ── */
+:is(.ins-card, .ins-kpi, .stat, .ec-card, .ow-picker, .ow-option, .courses-snapshot, .daily-goal-section, .cal-wrap, .deadline-callout, .ai-highlights-card) {
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s, background-color 0.25s;
+}
+html[data-fx='on'] :is(.ins-card, .ins-kpi, .stat, .ec-card, .ow-picker, .ow-option, .courses-snapshot, .daily-goal-section, .cal-wrap, .ai-highlights-card):hover {
+  background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--moss) 13%, transparent), transparent 70%);
+  border-color: color-mix(in srgb, var(--moss) 40%, var(--line));
+}
+html[data-fx='on'] :is(.ins-kpi, .stat, .ec-card):hover { transform: translateY(-2px); box-shadow: 0 10px 28px color-mix(in srgb, var(--moss) 14%, transparent); }
+
+/* ── Buttons: Magnet + Star-border shine + press ── */
+html[data-fx='on'] .add-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  transform: translate(var(--mgx, 0px), var(--mgy, 0px));
+  transition: transform 0.18s ease-out, box-shadow 0.25s, scale 0.12s;
+}
+html[data-fx='on'] .add-btn::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.38) 50%, transparent 72%);
+  transform: translateX(-130%); transition: transform 0.75s ease;
+}
+html[data-fx='on'] .add-btn:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--moss) 24%, transparent), 0 10px 24px color-mix(in srgb, var(--moss) 34%, transparent); }
+html[data-fx='on'] .add-btn:hover::after { transform: translateX(130%); }
+html[data-fx='on'] .add-btn:active { scale: 0.96; }
+html[data-fx='on'] :is(.secondary-btn, .icon-btn, .pin-btn, .ec-add-topic):active { scale: 0.95; }
+html[data-fx='on'] .secondary-btn:hover { border-color: var(--moss); color: var(--moss); transform: translateY(-1px); }
+
+/* click spark particles */
+.fx-spark { position: fixed; z-index: 9999; width: 2px; height: 9px; margin: -4px 0 0 -1px; border-radius: 2px; pointer-events: none; transform-origin: 50% 100%; }
+
+/* ── Pill nav: one indicator that glides between tabs ── */
+.main-nav { position: relative; }
+.nav-pill {
+  position: absolute; top: 4px; bottom: 4px; left: 0; z-index: 0; border-radius: 9px;
+  background: var(--mint); pointer-events: none; opacity: 0;
+}
+.main-nav.has-pill .nav-pill { opacity: 1; }
+html[data-fx='on'] .main-nav.has-pill .nav-pill { transition: transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.38s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.main-nav.has-pill .nav-link.active { background: transparent; }
+.main-nav .nav-link { position: relative; z-index: 1; }
+
+/* ── Icons ── */
+.nav-icon-wrap svg, .icon-btn svg, .brand-mark { transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+html[data-fx='on'] .nav-link:hover .nav-icon-wrap svg { transform: translateY(-2px) rotate(-8deg) scale(1.15); }
+html[data-fx='on'] .nav-link.active .nav-icon-wrap svg { transform: scale(1.1); }
+html[data-fx='on'] .icon-btn:hover svg { transform: rotate(-12deg) scale(1.15); }
+html[data-fx='on'] .brand-mark:hover { transform: rotate(150deg) scale(1.08); }
+html[data-fx='on'] .streak-pill svg { animation: fx-flicker 1.8s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes fx-flicker { 0%, 100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.12, 1.2) rotate(-4deg); } 60% { transform: scale(0.95, 1.05) rotate(3deg); } }
+
+/* ── Progress bars: smooth fill + travelling shine ── */
+:is(.goal-track-fill, .ec-syl-track-fill, .tiny-track i, .snapshot-track i, .ins-mini-track i) { transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+html[data-fx='on'] :is(.goal-track-fill, .ec-syl-track-fill, .tiny-track i, .snapshot-track i, .ins-mini-track i) {
+  background-image: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  background-size: 60% 100%; background-repeat: no-repeat; background-position: -80% 0;
+  animation: fx-shine 2.8s ease-in-out infinite;
+}
+@keyframes fx-shine { 0% { background-position: -80% 0; } 60%, 100% { background-position: 180% 0; } }
+
+/* ── Calendar blocks & timer pill ── */
+html[data-fx='on'] .cal-block:hover { box-shadow: 0 6px 18px #0003; }
+html[data-fx='on'] .pomodoro-pill { transition: transform 0.2s ease, box-shadow 0.2s; }
+html[data-fx='on'] .pomodoro-pill:hover { transform: translateY(-3px) scale(1.04); }
+
+/* ── Reduced motion: strip everything animated ── */
+@media (prefers-reduced-motion: reduce) {
+  .fx-aurora i, .gradient-text, .fx-blur-word, .page-fx > * { animation: none !important; }
+}

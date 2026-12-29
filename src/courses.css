@@ -1,0 +1,10 @@
+.syllabus-heading{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--muted);font-size: calc(12px * var(--fs, 1))}.syllabus-bullets{margin:7px 0 0;padding-left:19px;color:var(--ink);font-size: calc(13px * var(--fs, 1));line-height:1.7}.progress-field{display:grid;gap:4px;color:var(--muted);font-size: calc(12px * var(--fs, 1))}.progress-field strong{font-family: var(--font-display);color:var(--ink);font-size: calc(27px * var(--fs, 1));line-height:1}.progress-field small{font-size: calc(11px * var(--fs, 1));line-height:1.35}
+
+/* Syllabus editor (moved from timeline.css) */
+.syllabus-list{display:grid;gap:7px;margin-top:6px}
+.syllabus-item{display:flex;align-items:center;gap:7px}
+.syllabus-item span{color:var(--moss);font-size: calc(16px * var(--fs, 1))}
+.syllabus-item input{margin:0!important}
+.syllabus-item button{border:0;background:transparent;color:#b36b5d;font-size: calc(17px * var(--fs, 1))}
+.add-syllabus{margin-top:9px;border:0;background:transparent;color:var(--moss);padding:0;font-size: calc(12px * var(--fs, 1));font-weight:600}
+.syllabus-field{display:block!important}

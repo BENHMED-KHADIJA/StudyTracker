@@ -1,0 +1,229 @@
+/* Tasks & Deadlines page styles */
+
+.tasks-overdue-alert {
+  background: #fdf0ee;
+  border: 1px solid #f3c2b8;
+  border-radius: 11px;
+  padding: 16px 20px;
+  color: #9b3c2e;
+  font-size: calc(13px * var(--fs, 1));
+  margin-bottom: 20px;
+}
+
+.tasks-overdue-alert span {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.tasks-overdue-alert ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+
+/* Add-task form card */
+.tasks-add-form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.tasks-add-form h3 {
+  margin: 0 0 14px;
+  font-size: calc(16px * var(--fs, 1));
+}
+
+.task-form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.task-form-row label,
+.tasks-add-form > form > label {
+  display: block;
+  font-size: calc(12px * var(--fs, 1));
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.task-form-row input,
+.task-form-row select,
+.tasks-add-form textarea {
+  margin-top: 5px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: calc(13px * var(--fs, 1));
+}
+
+.tasks-add-form textarea {
+  margin-top: 5px;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.task-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Filter bar */
+.tasks-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tasks-count {
+  font-size: calc(12px * var(--fs, 1));
+  color: var(--muted);
+}
+
+/* Task list */
+.tasks-list {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+
+.task-row:last-child {
+  border-bottom: 0;
+}
+
+.task-row:hover {
+  background: color-mix(in srgb, var(--mint) 15%, transparent);
+}
+
+.task-row.task-done {
+  opacity: 0.55;
+}
+
+.task-check {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin-top: 2px;
+  border: 1.5px solid #b7c4b9;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--moss);
+  font-weight: 700;
+  font-size: calc(11px * var(--fs, 1));
+  cursor: pointer;
+  transition: all 0.15s;
+  display: grid;
+  place-items: center;
+}
+
+.task-check:hover {
+  border-color: var(--moss);
+  background: var(--mint);
+}
+
+.task-done .task-check {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--on-accent, #fff);
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  display: block;
+  font-size: calc(14px * var(--fs, 1));
+  cursor: text;
+  color: var(--ink);
+}
+
+.task-done .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-title:hover {
+  color: var(--moss);
+}
+
+.task-title-input {
+  width: 100%;
+  border: 1px solid var(--moss);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: calc(14px * var(--fs, 1));
+  background: var(--panel);
+  color: var(--ink);
+  outline: none;
+}
+
+.task-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.task-badge {
+  display: inline-block;
+  font-size: calc(11px * var(--fs, 1));
+  border-radius: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+}
+
+.task-course-tag {
+  background: var(--mint);
+  color: var(--moss);
+  border-color: transparent;
+}
+
+.task-notes {
+  font-size: calc(12px * var(--fs, 1));
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 850px) {
+  .task-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .task-form-row {
+    grid-template-columns: 1fr;
+  }
+  .task-row {
+    padding: 12px 14px;
+  }
+}
